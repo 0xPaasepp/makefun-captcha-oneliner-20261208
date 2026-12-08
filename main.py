@@ -14,13 +14,20 @@ LINE = (
     "Clicking anyway is the most human thing you've done today."
 )
 
+MAX_CHARS = 200
+
 
 def main():
-    # The sealed gate: entry.txt must be UTF-8 text of 1 to 200
+    # The sealed gate: entry.txt must be UTF-8 text of 1 to MAX_CHARS
     # characters, not only white space. Fail loudly instead of
     # shipping an invalid entry.
-    if not (1 <= len(LINE) <= 200 and LINE.strip()):
-        raise SystemExit("entry violates the 1-200 character gate")
+    if not LINE.strip():
+        raise SystemExit("entry must not be blank")
+    if not 1 <= len(LINE) <= MAX_CHARS:
+        raise SystemExit(
+            "entry is %d characters, violates the 1-%d character gate"
+            % (len(LINE), MAX_CHARS)
+        )
     if "\n" in LINE:
         raise SystemExit("entry must be a single line")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
